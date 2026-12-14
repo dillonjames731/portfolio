@@ -1,4 +1,4 @@
-import './App.css'
+
 import { Hero } from '@/sections/Hero'
 import { About } from '@/sections/About'
 import { Contact } from '@/sections/Contact'

@@ -1,29 +1,53 @@
 @import "tailwindcss";
 
+/* ===== T — Tokens: each one becomes utility classes ===== */
 @theme {
+  /* Colors → bg-*, text-*, border-* */
   --color-background: #0f1418;
   --color-foreground: #f0f2f5;
-
   --color-card: #141a1f;
-
   --color-primary: #20b2a6;
   --color-primary-foreground: #ffffff;
-
   --color-secondary: #1f2830;
   --color-secondary-foreground: #20b2a6;
-
   --color-muted: #252e37;
   --color-muted-foreground: #7a8491;
-
   --color-border: #242b32;
-
-  --radius: 0.75rem;
-
   --color-highlight: #f5a623;
   --color-surface: #1a2329;
 
+  /* Fonts → font-sans (the page default), font-serif */
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  /* ===== A — Animations: --animate-X auto-names the class animate-X ===== */
+  --animate-fade-in: fade-in 0.8s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 20s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); opacity: 0.6; }
+    50%      { transform: translate(20px, -30px); opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
 }
 
+/* Base: styles for plain HTML tags */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -31,18 +55,20 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: "Inter", sans-serif;
-  }
-
-  .font-serif {
-    font-family: "Playfair Display", serif;
   }
 }
 
+/* Components: your own reusable classes */
 @layer components {
   .glass {
     background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
     backdrop-filter: blur(16px);
     border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  }
+
+  .glass-strong {
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
   }
 }
