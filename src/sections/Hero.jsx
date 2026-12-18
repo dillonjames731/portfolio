@@ -1,3 +1,4 @@
 export const Hero = () => (
-    <header></header>
+    <section id="hero">
+    </section>
 );

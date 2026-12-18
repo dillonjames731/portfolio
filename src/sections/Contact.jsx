@@ -1,3 +1,4 @@
 export const Contact = () => (
-    <header></header>
+    <section id="contact">
+    </section>
 );

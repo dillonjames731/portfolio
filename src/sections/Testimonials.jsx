@@ -1,3 +1,4 @@
 export const Testimonials = () => (
-    <header></header>
+    <section id="testimonials">
+    </section>
 );

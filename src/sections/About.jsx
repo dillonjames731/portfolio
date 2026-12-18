@@ -1,3 +1,5 @@
 export const About = () => (
-    <header></header>
+    <section id="about">
+
+    </section>
 );
