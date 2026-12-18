@@ -24,7 +24,7 @@ export const Button = ({
     return (
         <Component
             href={href}
-            type={href ? "undefined" : "button"}
+            type={href ? undefined : "button"}
             className={`${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
             {...props}
             >
